@@ -1,0 +1,34 @@
+### `public async Task Init (string newUrl)`
+Used to initiate the server endpoint (internally). Must be called successfully before any other methods are used.
+
+Will throw NotOrderSoftServerException if the test fails, otherwise will set internal endpoint to newUrl.
+
+newUrl must both contain the leading "http://" and the trailing backslash for `Uri` to recognise it.
+
+### `public async Task Login (string username, string password)`
+Used to set internal SessionId - must be called successfully before any authenticated methods are used.
+
+### `public async Task<OrderObject> GetOrder (string orderId = null, int? tableNum = null)`
+Used to retrieve the `OrderObject` associated with either an `orderId`, or the order from table number `tableNum` that is not yet complete.
+
+Each parameter should be passed as a named parameter in any order.
+
+Returns a Task that resolves to an OrderObject.
+
+### `public async Task<string> SetOrder (OrderObject toSet)`
+Used to set the order associated with OrderObject on the server. If there is an OrderId in toSet, the record will be updated; otherwise, a new one will be created. If the latter is the case, ensure that all required fields are defined.
+
+Returns a Task that resolves to a String containing the orderId of either the new order or the changed order.
+
+### `public async Task<string[]> GetOpenOrders ()`
+Retrieves the orderIds of currently incomplete orders from the server.
+
+Returns a Task resolving to a string array containing orderIds of incomplete orders.
+
+### `public async Task<string[]> GetUnpaidOrders ()`
+Similar to GetOpenOrders, but unpaid orders instead.
+
+### `public async Task<DishObject[]> GetDishes (string category = null, int? dishId = null, float? minPrice = null, float? maxPrice = null)`
+Retrieves dishes based on filter criteria. Like GetOrder, each parameter should be passed as a named parameter.
+
+Returns a Task resolving to an array of DishObject matching criteria.
