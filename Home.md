@@ -1,3 +1,3 @@
-[Types](../Types)
+[Types](Types)
 
-[Public methods](../Public-methods)
+[Public methods](Public-methods)
