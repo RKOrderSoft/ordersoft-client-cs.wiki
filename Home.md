@@ -1,1 +1,2 @@
-Welcome to the ordersoft-client-cs wiki!
+[Types](../Types)
+[Public methods](../Public-methods)
