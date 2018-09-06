@@ -89,3 +89,15 @@ Returns a Task resolving to an array of DishObject matching criteria.
     }
 }
 ```
+
+### `public async Task<UserObject> GetUserDetails (string userId)`
+Returns a Task resolving to a UserObject corresponding to userId
+
+#### Example
+```csharp
+{
+    var userId;
+    // ... get userId ...
+    var userDetails = await client.GetUserDetails(userId);
+    Console.WriteLine("User: " + userDetails.Username);
+}
