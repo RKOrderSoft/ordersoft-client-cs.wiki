@@ -1,4 +1,4 @@
-These are two types that will be commonly exposed to the user:
+These are three types that will be commonly exposed to the user:
 ### `OrderObject`
 #### Fields
 * `string OrderId`
@@ -30,3 +30,13 @@ The following fields are used internally & for JSON serialisation
 
 The following field is used internally & for JSON serialisation
 * `string SizesString`
+
+### `UserObject`
+#### Fields
+* `string UserId`
+* `string Username`
+* `int AccessLevel`
+* `DateTime? DateAdded`
+
+Used for JSON serialisation:
+* `string DateAddedString`
