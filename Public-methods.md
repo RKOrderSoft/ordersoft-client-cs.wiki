@@ -90,6 +90,17 @@ Returns a Task resolving to an array of DishObject matching criteria.
 }
 ```
 
+### `public async Task<string[]> GetCategories ()`
+Used to get the names of all categories present in database. Returns a Task resolving to a string array.
+
+#### Example (in visual basic)
+```vb
+Dim cats = Await client.GetCategories()
+For Each cat In cats
+    Console.WriteLine(cat)
+Next
+```
+
 ### `public async Task<UserObject> GetUserDetails (string userId)`
 Returns a Task resolving to a UserObject corresponding to userId
 
