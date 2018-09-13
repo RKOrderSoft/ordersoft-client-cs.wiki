@@ -112,6 +112,7 @@ Returns a Task resolving to a UserObject corresponding to userId
     var userDetails = await client.GetUserDetails(userId);
     Console.WriteLine("User: " + userDetails.Username);
 }
+```
 
 ### `public async Task<String> GetCurrentUserId ()`
 Returns a Task resolving to a String that contains the current user's UserId
